@@ -73,3 +73,9 @@ videocodecd.rtf
 
 # --- archives ---
 *.zip
+
+# fix-diff corpus (blacktop/ipsw-diffs sparse clone, 27.0 RC -> 27.3b2)
+ipsw-diffs-27rc/
+
+# regenerated fix-diff index (machine-readable; rebuild with scripts/ds_diff_index.py)
+27_0_24A435_vs_27_3_24C65_b2/index.json
