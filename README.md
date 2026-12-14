@@ -155,37 +155,6 @@ See [Vendor disposition](#vendor-disposition--apple-product-security) for the ve
 
 ---
 
-## Fix-diff CVE maps
-
-Apple's security releases are also a map: every check Apple adds between two builds marks a bug that was live in the older one. This repository keeps two versioned maps, one folder per build window:
-
-| Folder | Window | Advisory |
-| --- | --- | --- |
-| [`27_2_24B115_vs_27_3_24C65/`](27_2_24B115_vs_27_3_24C65/) | iOS 27.2 RC (24B115) → 27.3 (24C65) | [150141](https://support.apple.com/en-us/150141) |
-| [`27_0_24A435_vs_27_3_24C65_b2/`](27_0_24A435_vs_27_3_24C65_b2/) | iOS 27.0 RC (24A435) → 27.3 beta 2 (24C65) | earlier sweep |
-
-Each folder is flat: one `FINDINGS_<NN>_<category>.md` per category, each with a CVE table, both-side receipts (vmaddr + disassembly or pseudocode for the vulnerable and fixed builds), craft notes where a parser entry is known, and an explicit negative list. Grades are `PROVEN` (both-side instruction receipt), `CONFIRMED` (fix site and CVE line agree in substance), `SHAPE` (fix proven, CVE assignment by shape only) and `UNMAPPED` (checked surface recorded, no site found).
-
-The 27.3 advisory lists 137 unique CVE lines. The `27_2_24B115_vs_27_3_24C65` groups touch about 72 of them, roughly 50 with a located site or a shape match and 16 explicitly unmapped; WebKit and privacy/logic components were left out of scope.
-
-| File | Category | Advisory CVEs | Strongest result |
-| --- | --- | --- | --- |
-| `FINDINGS_01_apple_neural_engine.md` | Apple Neural Engine | 113923, 132465 | Both ANE fixes proven new; 113923 shape-ranked to the tile/surface and liveInParam bounds checks |
-| `FINDINGS_02_kernel_and_exclaves.md` | Kernel, Secure Exclaves | 9 + 3 | SPTM phys→kv reason enforcement CONFIRMED; PAC bypass (113926) UNMAPPED |
-| `FINDINGS_03_surface_and_video_codecs.md` | AVEVideoEncoder, AppleAVD, IOSurfaceAccelerator | 3 + 1 + 2 | AVE DPB/MCTF overflow CONFIRMED (132485); AVD bounds site CONFIRMED |
-| `FINDINGS_04_amfi_and_sandbox.md` | AMFI, TCC | 132369, 132413 | AMFI launch-type gate PROVEN and CVE CONFIRMED; TCC cache-key/generation family CONFIRMED |
-| `FINDINGS_05_misc_kernel_adjacent.md` | Pro Res, CoreAccessories, IOHIDFamily, IOThunderbolt, SMB, Logging | 7 | Pro Res slice-extent fix PROVEN (132434) |
-| `FINDINGS_06_iosurface_accelerator.md` | IOSurfaceAccelerator | 132377, 145423 | Inverted tiled-write extent check PROVEN in AppleM2ScalerCSCDriver; CVE split UNMAPPED |
-| `FINDINGS_07_image_stack.md` | ImageIO, AppleJPEG | 4 + 3 | ImageIO 113882 PROVEN (composite-times bounds, twiddled-data overflow) |
-| `FINDINGS_08_model_io.md` | Model I/O | 12 | glTF accessor overflow (132313) and authored-array index (132314) PROVEN; Ptex overflow under 132436 |
-| `FINDINGS_09_sandbox_and_network.md` | FaceTime, Wi-Fi, Bluetooth, mDNSResponder | 5 | All four CONFIRMED; FaceTime sandbox-escape fix site PROVEN |
-| `FINDINGS_10_media_and_graphics.md` | Compression, ColorSync, CoreGraphics, Compute Graph, CoreMedia, CoreAudio | 12 | Compression 132470 PROVEN; ColorSync 132459 PROVEN |
-| `FINDINGS_11_remaining_parsers.md` | SceneKit, RealityKit, CoreUI, BOM | 12 | SceneKit mesh-element overflow PROVEN; CoreUI CSI bounds CONFIRMED; BOM storage bound PROVEN |
-
-CVE attribution from binary shape is not authoritative: Apple does not publish which function belongs to which CVE line, so every assignment above carries its grade and its falsifier in the report. A NULL result is recorded as such, with the checked surface.
-
----
-
 ## Credits
 
 * **khanhduytran0** — [DirtySlide](https://github.com/khanhduytran0/DirtySlide), the original macOS LPE this repository is forked from. The Part 2 payload, app scaffold, and iOS port are his work.
